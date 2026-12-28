@@ -1,0 +1,151 @@
+.lab {
+	container: memory / inline-size;
+	line-height: 1.5;
+}
+.head,
+.modes,
+.keys,
+.find {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	flex-wrap: wrap;
+}
+.lab .modes,
+.lab .keys {
+	gap: 5px;
+}
+.lab .modes button,
+.lab .keys button {
+	flex: 1 1 auto;
+	padding-inline: 7px;
+	min-width: 0;
+}
+.lab .keys button {
+	flex: 1 1 0;
+	border-radius: 22px;
+}
+.lab .keys button[aria-pressed="true"]::before {
+	content: "✓";
+}
+.hint,
+.heading {
+	font-size: 14px;
+	color: var(--mute);
+}
+.hint {
+	margin: 10px 0;
+}
+.heading {
+	margin: 10px 0 6px;
+	font-weight: 620;
+}
+.strip {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 7px;
+}
+.stub,
+.lab .strip .record {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	min-width: 0;
+	gap: 2px;
+	border-radius: 9px;
+	background: var(--base);
+	padding: 8px 1px;
+	text-align: center;
+	font-size: 13px;
+	line-height: 1.4;
+	font-weight: 550;
+	border: 1px solid var(--rule);
+}
+.stub {
+	color: var(--mint);
+	background: var(--tint);
+	border-color: transparent;
+	position: relative;
+}
+.stub::after,
+.stub::before {
+	content: "";
+	border-radius: 50%;
+	position: absolute;
+	inset: calc(50% - 5px) auto auto -6px;
+	background: var(--surface);
+	width: 10px;
+	height: 10px;
+}
+.stub::after {
+	left: auto;
+	right: -6px;
+}
+.stub b {
+	font:
+		750 clamp(15px, 5cqi, 24px) / 1.45 ui-monospace,
+		monospace;
+	letter-spacing: -0.045em;
+}
+.stub[data-kind="missing"] {
+	border: 1px dashed var(--mute);
+	background: transparent;
+	color: var(--mute);
+}
+.stub[data-kind="snippet"] {
+	background: var(--note);
+	color: var(--gold);
+}
+.lab .strip .record span {
+	color: var(--mute);
+}
+.lab .strip .record b {
+	font-size: 14px;
+	font-variant-numeric: tabular-nums;
+}
+.lab .strip button.record[aria-pressed="true"] {
+	border-color: var(--mint);
+	color: var(--mint);
+	background: var(--tint);
+}
+.wire {
+	height: 26px;
+	justify-self: center;
+	color: var(--mint);
+}
+.wire[data-kind="missing"] {
+	color: var(--mute);
+	stroke-dasharray: 3 5;
+	opacity: 0.5;
+}
+.wire[data-kind="snippet"] {
+	color: var(--gold);
+	stroke-dasharray: 3 3;
+}
+.find {
+	margin-top: 12px;
+	padding-top: 12px;
+	border-top: 1px solid var(--rule);
+	font-size: 14px;
+}
+.find b {
+	color: var(--mint);
+}
+@container memory (max-width: 300px) {
+	.lab .modes button,
+	.lab .keys button {
+		font-size: 13px;
+		padding-inline: 4px;
+		gap: 2px;
+	}
+	.strip {
+		gap: 5px;
+	}
+	.stub,
+	.lab .strip .record,
+	.lab .strip .record b {
+		font-size: 12px;
+	}
+}

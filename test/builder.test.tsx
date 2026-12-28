@@ -1,0 +1,33 @@
+import assert from "node:assert/strict";
+import { it } from "node:test";
+import { componentPage } from "@earendil-works/pi-roam/v1/testing/component";
+import { Guide } from "../web.tsx";
+
+it("keeps verification locked through a blocked review, excessive access and a wrong transfer answer", async () => {
+	const page = await componentPage();
+	page.setLanguage("en");
+	await page.setViewport({ width: 260, height: 740, phone: true });
+	page.render(<Guide />);
+	const click = async (name: RegExp) => page.user.click(await page.screen.findByRole("button", { name }));
+	const locked = () => page.screen.getByRole("button", { name: /I verified this/ }).hasAttribute("disabled");
+	await click(/^Simulations/);
+	await click(/^SIM 04/);
+	await click(/^Run review$/);
+	assert.ok(page.screen.getByText(/Document tools run through Code mode/));
+	await click(/^Code mode$/);
+	await click(/^Team rule$/);
+	await click(/^Run review$/);
+	assert.ok(page.screen.getByText(/Participant can still write/));
+	assert.ok(locked());
+	assert.equal(page.screen.queryByText(/Check the agent’s role/), null);
+	await click(/^Viewer$/);
+	assert.equal(page.screen.queryByText(/15 min short/), null);
+	await click(/^Run review$/);
+	assert.ok(page.screen.getByText(/15 min short/));
+	await click(/Raise access across the workspace/);
+	assert.ok(locked());
+	await click(/Check the agent’s role on the new document/);
+	assert.ok(!locked());
+	const root = document.querySelector("[data-roam-playground]");
+	assert.ok(root && root.scrollWidth <= root.clientWidth + 1);
+});

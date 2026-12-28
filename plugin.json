@@ -1,0 +1,8 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "bryant.playground",
+	"version": "0.5.0",
+	"title": "Pi Roam Labs",
+	"description": "Explore agent memory, delegation, caching and permissions in four local simulations, 17 practical labs and 11 field notes. English, 简体中文, 日本語.",
+	"requires": ["pi.transcript", "pi.sessions", "pi.coding", "pi.layout"]
+}

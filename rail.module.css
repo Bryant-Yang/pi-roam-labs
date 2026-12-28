@@ -1,0 +1,11 @@
+/* Follow the host's spacing, selection tint, focus ring and phone hit target. */
+.label {
+	display: block;
+	min-inline-size: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.rail[aria-pressed="true"] svg path {
+	fill: currentColor;
+}

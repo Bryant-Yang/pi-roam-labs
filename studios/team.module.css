@@ -1,0 +1,228 @@
+.console {
+	font-size: 15px;
+	line-height: 1.5;
+	overflow-wrap: anywhere;
+}
+.console > header,
+.controls,
+.turns,
+.switch {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 6px 12px;
+}
+.console > header {
+	justify-content: space-between;
+	margin-bottom: 8px;
+}
+.console > header h3 {
+	margin: 0;
+	flex: 1 1 132px;
+	min-width: 0;
+}
+.console > header h3 span {
+	color: var(--mint);
+	font-size: 13px;
+	margin-right: 5px;
+}
+.console button,
+.controls > * {
+	max-width: 100%;
+	min-width: 0;
+}
+.console button:focus-visible,
+.console input:focus-visible,
+.console h3:focus-visible {
+	outline: 3px solid var(--mint);
+	outline-offset: 3px;
+}
+.turns {
+	border-bottom: 1px solid var(--rule);
+	padding-bottom: 10px;
+	margin-bottom: 10px;
+	color: var(--mute);
+	font-size: 14px;
+}
+.turns b {
+	font:
+		700 19px ui-monospace,
+		monospace;
+	color: var(--gold);
+}
+.turns span:last-child b {
+	color: var(--mint);
+}
+.task {
+	font-weight: 550;
+}
+.switch {
+	flex-wrap: nowrap;
+	gap: 9px;
+	min-height: 44px;
+	font-size: 14px;
+	cursor: pointer;
+}
+.switch input {
+	width: 18px;
+	height: 18px;
+	flex: none;
+	accent-color: var(--mint);
+	cursor: pointer;
+}
+.switch:has(input:disabled),
+.switch input:disabled {
+	cursor: default;
+	color: var(--mute);
+}
+.split {
+	width: 100%;
+	height: 26px;
+}
+.split path {
+	stroke: var(--mute);
+	stroke-width: 1.5;
+	vector-effect: non-scaling-stroke;
+	fill: none;
+	stroke-dasharray: 4 3;
+}
+.split path[data-active="true"] {
+	stroke: var(--mint);
+	stroke-dasharray: none;
+}
+.pair,
+.link {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 10px;
+}
+.slip,
+.link > div {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	text-align: center;
+	font-size: 13px;
+	color: var(--mute);
+	min-width: 0;
+}
+.slip {
+	background: var(--base);
+	border-radius: 12px;
+	padding: 10px 0;
+	gap: 4px;
+}
+.slip > * {
+	max-width: 100%;
+	padding-inline: 6px;
+}
+.console .slip code {
+	font-size: 15px;
+	color: var(--paper);
+}
+.gate {
+	font:
+		750 clamp(27px, 6cqi, 40px) / 1.15 ui-monospace,
+		monospace;
+	color: var(--gold);
+	background: var(--note);
+	border-radius: 5px;
+	min-width: 2em;
+	padding-block: 3px;
+}
+.gate[data-current="true"] {
+	color: var(--mint);
+	background: var(--tint);
+}
+.slip strong {
+	align-self: stretch;
+	padding-block: 11px 3px;
+	margin-top: 6px;
+	color: var(--mint);
+	border-top: 1px dashed var(--rule);
+	position: relative;
+}
+.slip strong::before,
+.slip strong::after {
+	content: "";
+	position: absolute;
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	background: var(--surface);
+	top: -5px;
+	left: -5px;
+}
+.slip strong::after {
+	left: auto;
+	right: -5px;
+}
+.slip[data-stopped="true"] strong {
+	color: var(--gold);
+}
+.console .slip button {
+	background: var(--surface);
+	max-width: calc(100% - 12px);
+	padding-inline: 6px;
+}
+.feedback {
+	margin: 12px 0;
+	font-size: 14px;
+	color: var(--mint);
+}
+.feedback[data-denied="true"] {
+	color: var(--gold);
+}
+.link {
+	grid-template-columns: minmax(0, 1fr) minmax(58px, 0.65fr) minmax(0, 1fr);
+	margin: 15px 0 7px;
+	background: var(--base);
+	border-radius: 12px;
+	padding: 15px 6px;
+	gap: 4px;
+}
+.link strong {
+	color: var(--paper);
+	font-size: 15px;
+}
+.link b {
+	color: var(--mint);
+	margin-top: auto;
+	padding-top: 6px;
+	font:
+		700 21px ui-monospace,
+		monospace;
+}
+.link .wire {
+	justify-content: center;
+	color: var(--gold);
+}
+.link .wire b {
+	font: 700 30px / 1.1 system-ui;
+	color: inherit;
+	padding: 0;
+	margin: 0;
+}
+.link .wire[data-clear="true"] {
+	color: var(--mint);
+}
+@container desk (max-width: 380px) {
+	.turns {
+		gap: 4px 6px;
+		font-size: 13px;
+	}
+	.controls {
+		gap: 4px;
+	}
+	.controls button {
+		flex: 1 1 auto;
+	}
+	.slip span {
+		min-height: 3em;
+		display: grid;
+		align-content: center;
+	}
+	.slip .gate + span {
+		min-height: 0;
+	}
+}

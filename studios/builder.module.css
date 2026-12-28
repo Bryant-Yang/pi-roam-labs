@@ -1,0 +1,179 @@
+.lab {
+	container: review / inline-size;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 12px;
+	line-height: 1.45;
+	font-size: 15px;
+}
+.modules {
+	display: grid;
+	gap: 8px;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.lab .modules button {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	align-content: center;
+	gap: 3px 8px;
+	text-align: left;
+	padding: 10px;
+	background: var(--base);
+}
+.lab .modules button[aria-pressed="true"] {
+	background: var(--tint);
+}
+.modules svg {
+	grid-row: span 2;
+}
+.modules small {
+	font-size: 13px;
+	font-weight: 500;
+	color: var(--mute);
+}
+.lab .permissions {
+	min-inline-size: 0;
+	border: none;
+	padding: 0;
+	margin: 0;
+}
+.permissions legend {
+	padding: 0;
+	margin-bottom: 5px;
+	color: var(--mute);
+	font-size: 14px;
+}
+.permissions > div {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+.lab .permissions button {
+	flex: 1 0 auto;
+	padding: 7px;
+	max-width: 100%;
+}
+.lab .permissions button[aria-pressed="true"] {
+	border-color: currentColor;
+	font-weight: 750;
+}
+.routes {
+	background: var(--base);
+	border-radius: 10px;
+	font-size: 13px;
+	padding: 10px 12px;
+	display: grid;
+	gap: 6px;
+}
+.routes > div {
+	display: flex;
+	gap: 10px;
+	align-items: center;
+	color: var(--mute);
+}
+.routes > div[data-active="true"] {
+	color: var(--mint);
+}
+.routes span {
+	flex: 1;
+	border-top: 2px dashed currentColor;
+	position: relative;
+}
+.routes [data-active="true"] span {
+	border-top-style: solid;
+}
+.routes span::after {
+	content: "";
+	position: absolute;
+	right: 0;
+	top: -5px;
+	height: 8px;
+	border-right: 2px solid currentColor;
+}
+.routes [data-active="true"] span::after {
+	width: 8px;
+	border-top: 2px solid currentColor;
+	transform: rotate(45deg);
+}
+.lab .controls {
+	display: flex;
+	align-items: center;
+	gap: 8px 16px;
+	flex-wrap: wrap;
+}
+.lab .controls button {
+	min-width: 44px;
+	max-width: 100%;
+}
+.lab .controls button:first-child {
+	flex: 1;
+}
+.controls + div:empty {
+	margin-top: -12px;
+}
+.finding {
+	border-left: 3px solid var(--gold);
+	padding-left: 12px;
+}
+.finding[data-ready="true"] {
+	border-color: var(--mint);
+}
+.timeline {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 5px 2px;
+	font-size: 14px;
+	margin-bottom: 10px;
+}
+.timeline b {
+	display: block;
+	font-variant-numeric: tabular-nums;
+}
+.timeline span {
+	height: 10px;
+	background: var(--mint);
+	border-radius: 3px;
+}
+.timeline span:nth-of-type(2) {
+	background: transparent;
+}
+.timeline span[data-gap="true"] {
+	background: repeating-linear-gradient(-45deg, var(--note) 0 4px, var(--gold) 4px 6px);
+}
+.timeline strong {
+	color: var(--mint);
+}
+.timeline strong:nth-of-type(2) {
+	color: var(--gold);
+}
+@container review (max-width: 370px) {
+	.lab .modules button {
+		grid-template-columns: minmax(0, 1fr);
+		padding: 8px;
+		align-content: start;
+	}
+	.modules svg {
+		grid-row: auto;
+	}
+}
+@container review (max-width: 254px) {
+	.modules {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.lab .modules button {
+		grid-template-columns: auto minmax(0, 1fr);
+		gap: 1px 6px;
+	}
+	.modules svg {
+		grid-row: span 2;
+	}
+	.lab .permissions button {
+		flex-basis: 100%;
+	}
+	.routes {
+		padding-inline: 8px;
+	}
+	.routes > div {
+		gap: 5px;
+	}
+}
