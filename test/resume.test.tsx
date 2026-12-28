@@ -1,25 +1,70 @@
 import assert from "node:assert/strict";
 import { it } from "node:test";
+import { sessionOf } from "@earendil-works/pi-roam/v1";
+import type { ConversationKey } from "@earendil-works/pi-roam/v1/harness";
 import { componentPage } from "@earendil-works/pi-roam/v1/testing/component";
+import { SessionSideProvider } from "@earendil-works/pi-roam/v1/web/transcript";
+import { waitFor } from "@testing-library/dom";
 import { useState } from "react";
-import { RailButton } from "../rail.tsx";
+import { pane, RailButton, SessionLink } from "../rail.tsx";
 import { type Bookmark, Resume } from "../resume.tsx";
 import { Guide } from "../web.tsx";
 
-it("labels the standalone rail entry in all three host languages", async () => {
+it("labels the right drawer entry in all three host languages", async () => {
 	const page = await componentPage({ language: "en" });
-	page.render(<RailButton />);
+	page.render(
+		<RailButton>
+			<Guide />
+		</RailButton>,
+	);
 	await page.loaded();
 	for (const [language, name, title] of [
-		["en", "Roam Labs", "Open Pi Roam Labs"],
-		["zh-Hans", "实验室", "打开 Pi Roam 实验室"],
-		["ja", "体験ラボ", "Pi Roam 体験ラボを開く"],
+		["en", "Roam Labs", "Open Roam Labs on the right"],
+		["zh-Hans", "实验室", "在右侧打开实验室"],
+		["ja", "体験ラボ", "右側に体験ラボを開く"],
 	] as const) {
 		page.setLanguage(language);
 		const entry = await page.screen.findByRole("button", { name });
 		assert.equal(entry.title, title);
-		assert.equal(entry.hasAttribute("aria-pressed"), false);
+		assert.equal(entry.getAttribute("aria-pressed"), "false");
 	}
+});
+
+it("hands a click during session loading to the ready side pane exactly once", { timeout: 9000 }, async () => {
+	const page = await componentPage({ address: ({ pi, team }) => `/w/${pi}/${team}` });
+	const opened: unknown[] = [];
+	const side = {
+		area: "test",
+		open: (part: unknown) => {
+			opened.push(part);
+		},
+	};
+	function Frame({ ready }: { ready: boolean }) {
+		return (
+			<>
+				<RailButton>
+					<Guide />
+				</RailButton>
+				{ready && (
+					<SessionSideProvider value={side}>
+						<SessionLink
+							session={sessionOf(page.team)}
+							conversation={"test" as ConversationKey}
+							open={() => side.open(pane)}
+						/>
+					</SessionSideProvider>
+				)}
+			</>
+		);
+	}
+	page.render(<Frame ready={false} />);
+	await page.user.click(await page.screen.findByRole("button", { name: "Roam Labs" }));
+	await page.screen.findByRole("button", { name: "Close the Roam Labs panel" });
+	assert.deepEqual(opened, []);
+	page.render(<Frame ready />);
+	await waitFor(() => assert.equal(!!document.querySelector("[data-labs-dismiss]"), false));
+	assert.equal(opened.length, 1);
+	assert.equal(opened[0], pane);
 });
 
 // Unmount the whole panel, not just a hidden tab. A visit is data, not a kept React tree.

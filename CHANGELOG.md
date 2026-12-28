@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.5.1]
+
+- Keep the Coding sidebar toggle inside Coding. Open Labs beside chat or, without a session, in a right-hand practice drawer with no message sender. Home and Switch app still open the standalone app.
+- Handle clicks during session loading and test the split layout, drawer dismissal, and return to the original screen.
+
 ## [0.5.0]
 
 - First public release as Pi Roam Labs, an independent community plugin. Previously known as Roam Playground.

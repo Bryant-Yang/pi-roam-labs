@@ -9,3 +9,26 @@
 .rail[aria-pressed="true"] svg path {
 	fill: currentColor;
 }
+
+.panel[data-swipe-direction="right"] {
+	display: flex;
+	flex-direction: column;
+	inline-size: min(clamp(22rem, 39vw, 38rem), 100% - 2rem);
+	padding: 0;
+	overflow: hidden;
+	border: 0;
+	border-inline-start: 1px solid var(--semantic-color-border-secondary);
+	box-shadow: -6px 0 22px rgb(0 0 0 / 8%);
+}
+.bar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	padding: max(5px, env(safe-area-inset-top)) 8px 5px 16px;
+	border-block-end: 1px solid var(--semantic-color-border-secondary);
+}
+.caption {
+	font: inherit;
+	color: var(--semantic-color-text-secondary);
+}

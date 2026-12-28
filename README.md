@@ -13,7 +13,7 @@ Pi Roam Labs is an independent Pi Roam plugin with **4 local simulations, 17 pra
 Review the source before you install. With Pi Roam 1.12.0 running, use the owner account on the Pi host. This command pins the release; no npm sign-in or separate build is needed.
 
 ```sh
-pi-roam plugin install git:github.com/Bryant-Yang/pi-roam-labs@v0.5.0
+pi-roam plugin install git:github.com/Bryant-Yang/pi-roam-labs@v0.5.1
 ```
 
 Open **Roam Labs** under **Search** in the Coding sidebar, or choose **Pi Roam Labs** on Home. If you already use the folder version, update that copy instead of installing a second source with the same ID.
@@ -33,7 +33,7 @@ Simulations use only example data. No messages, commands, model calls, permissio
 
 ## Open it
 
-- **Open beside chat:** In the expanded Coding sidebar, choose **Roam Labs** below **Search**. On a phone, tap ☰ first. The flag fills when the panel is visible. Choose it again to close just this tab, or to bring it forward if another tab covered it. Without a session this opens the standalone app.
+- **Open beside chat:** In the expanded Coding sidebar, choose **Roam Labs** below **Search**. On a phone, tap ☰ first. The flag fills when the panel is visible. Choose it again to close just this tab, or to bring it forward if another tab covered it. On desktop, Labs opens to the right of chat. Without an open session, a right-hand drawer keeps your current screen in place and lets you practice without sending messages.
 - **Pick up where you left off:** On first use, the sidebar opens Simulations; **+** beside Chat opens Labs. After that, both return to the same activity in this conversation. Lesson choices, filters and position stay in page memory until you reload. Closing discards any unconfirmed send, pending reset and pasted progress code. Closing does not cancel a message already sent.
 - **Explore without sending:** Home → Pi Roam Labs, or Cmd/Ctrl+K → Switch app… → Pi Roam Labs. Direct route on your Pi: `/?app=bryant.playground.app`.
 - **Try a prompt:** In a practice session, use **+ beside the Chat tab**, not the sidebar’s + New. Choose **Pi Roam Labs**. Open a lab, check prerequisites, read the entire prompt, then use **Try in this session → Send to Pi**. No Send permission? You can still copy the text. When busy the message queues. If delivery is uncertain, check chat before retrying.

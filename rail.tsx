@@ -1,22 +1,23 @@
-import { Button } from "@earendil-works/elanor-react";
+import { Button, Drawer, IconButton } from "@earendil-works/elanor-react";
 import type { Host } from "@earendil-works/pi-roam/v1";
 import {
-	homePath,
+	CloseIcon,
 	navigate,
 	plugin,
 	slotOf,
 	useHost,
 	useMessages,
 	useNarrowViewport,
+	useSheet,
 } from "@earendil-works/pi-roam/v1/web";
 import { useSessionTabs } from "@earendil-works/pi-roam/v1/web/coding";
 import { useRoute } from "@earendil-works/pi-roam/v1/web/kit";
 import { usePaneShown } from "@earendil-works/pi-roam/v1/web/layout";
 import { type SideCommandsProps, useSessionSide } from "@earendil-works/pi-roam/v1/web/transcript";
-import { useLayoutEffect, useSyncExternalStore } from "react";
-import { app, messages } from "./plugin.ts";
+import { type ReactNode, useLayoutEffect, useSyncExternalStore } from "react";
+import { messages } from "./plugin.ts";
 import css from "./rail.module.css";
-import type { Bookmark } from "./resume.tsx";
+import { type Bookmark, Resume } from "./resume.tsx";
 
 const web = plugin("bryant.playground");
 export const pane = web.sidePart<undefined>("guide");
@@ -60,13 +61,9 @@ function channel() {
 		},
 		state: () => {
 			const handle = current();
-			return !handle ? "app" : panels.has(handle) ? "close" : "open";
+			return !handle ? "preview" : panels.has(handle) ? "close" : "open";
 		},
-		toggle: () => {
-			const handle = current();
-			if (handle) handle.run();
-			else navigate(homePath([], app));
-		},
+		toggle: () => current()?.run(),
 	};
 }
 const channels = new WeakMap<Host, ReturnType<typeof channel>>();
@@ -129,28 +126,75 @@ export function usePanelLink() {
 		if (side && shown && tab && tabs) return link.shown({ area: side.area, run: () => tabs.close([tab.pane]) });
 	}, [side, tabs, tab, shown, link]);
 }
-export function RailButton() {
+// The start screen and non-session views have no session grid. Keep Coding
+// mounted and use an end drawer with a separate, send-free visit instead.
+export function RailButton({ children }: { children: ReactNode }) {
 	const link = useRail();
-	const state = useSyncExternalStore(link.subscribe, link.state);
+	const target = useSyncExternalStore(link.subscribe, link.state);
 	const { t } = useMessages(messages);
 	const phone = useNarrowViewport();
+	const sheet = useSheet();
+	const preview = sheet.isOpen("labs");
+	const visit = slotOf(useHost(), visits, "preview");
+	const state = preview ? "close" : target;
+	// A click can beat the conversation's first load. Only promote a drawer
+	// still open on this screen; navigating away ends its sheet automatically.
+	useLayoutEffect(() => {
+		if (target === "preview" || !sheet.isOpen("labs")) return;
+		sheet.close();
+		if (link.state() === "open") link.toggle();
+	}, [target, sheet, link]);
 	function toggle() {
-		// Same-address navigation dismisses the host sheet first. A tab close
-		// replaces the underlying entry; it cannot dismiss the drawer by itself.
+		if (preview) return sheet.close();
+		// Dismiss the phone's navigation drawer before opening the right one.
 		if (phone) navigate(location.pathname + location.search);
-		link.toggle();
+		if (target === "preview") sheet.open("labs");
+		else link.toggle();
 	}
 	return (
-		<Button
-			hierarchy="tertiary"
-			className={css.rail}
-			iconStart={<GuideFlag />}
-			data-playground-rail={state}
-			aria-pressed={state === "app" ? undefined : state === "close"}
-			title={t(state)}
-			onClick={toggle}
-		>
-			<span className={css.label}>{t("rail")}</span>
-		</Button>
+		<>
+			<Button
+				hierarchy="tertiary"
+				className={css.rail}
+				iconStart={<GuideFlag />}
+				data-playground-rail={state}
+				aria-pressed={state === "close"}
+				title={t(state)}
+				onClick={toggle}
+			>
+				<span className={css.label}>{t("rail")}</span>
+			</Button>
+			<Drawer.Root
+				open={preview}
+				swipeDirection="right"
+				modal={phone}
+				disablePointerDismissal={!phone}
+				onOpenChange={(next) => {
+					if (!next) sheet.close();
+				}}
+			>
+				<Drawer.Portal>
+					{phone && <Drawer.Backdrop />}
+					<Drawer.Viewport>
+						<Drawer.Popup className={css.panel}>
+							<div className={css.bar}>
+								<Drawer.Title className={css.caption}>{t("local")}</Drawer.Title>
+								<IconButton
+									hierarchy="tertiary"
+									aria-label={t("close")}
+									data-labs-dismiss=""
+									onClick={sheet.close}
+								>
+									<CloseIcon />
+								</IconButton>
+							</div>
+							<Resume read={visit.read} save={visit.set}>
+								{children}
+							</Resume>
+						</Drawer.Popup>
+					</Drawer.Viewport>
+				</Drawer.Portal>
+			</Drawer.Root>
+		</>
 	);
 }

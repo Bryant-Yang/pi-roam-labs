@@ -45,6 +45,13 @@ export function Guide({ submit, inSession = false }: { submit?: Submit; inSessio
 		/>
 	);
 }
+function LabsRail() {
+	return (
+		<RailButton>
+			<Guide />
+		</RailButton>
+	);
+}
 const NO_READ = [] as const;
 function Pane({ session, conversation }: SidePartProps<undefined>) {
 	usePanelLink();
@@ -110,9 +117,9 @@ export default defineFacet((_host, self) => {
 	appView(self, { id: app, title, icon: AutoAwesomeIcon, component: () => <Guide /> });
 	homePart(self, { slot: "tile", part: playground.id("tile"), component: Tile });
 	self.contribute(CodingRailSections, [
-		{ slot: "header", part: playground.id("rail"), order: 3, component: RailButton },
+		{ slot: "header", part: playground.id("rail"), order: 3, component: LabsRail },
 	]);
 	self.contribute(SessionParts, [
-		sidePart({ token: pane, title, icon: GuideFlag, component: Pane, commands: SessionLink }),
+		sidePart({ token: pane, title, icon: GuideFlag, placement: "beside", component: Pane, commands: SessionLink }),
 	]);
 });
