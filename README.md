@@ -10,9 +10,11 @@ Pi Roam Labs is an independent Pi Roam plugin with **4 local simulations, 17 pra
 
 ## Install
 
-Review the source before you install. With Pi Roam 1.12.0 running, use the owner account on the Pi host. This command pins the release; no npm sign-in or separate build is needed.
+Review the source before you install. With Pi Roam 1.12.0 running, use the owner account on the Pi host. Install from npm (or pin the GitHub release tag); no npm sign-in or separate build is needed.
 
 ```sh
+pi-roam plugin install npm:pi-roam-labs
+# or pin the GitHub tag:
 pi-roam plugin install git:github.com/Bryant-Yang/pi-roam-labs@v0.5.1
 ```
 

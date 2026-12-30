@@ -10,9 +10,11 @@ Pi Roam 体験ラボは **4つのシミュレーション、17の実践ラボ、
 
 ## インストール
 
-ソースを確認し、Pi Roam 1.12.0 が稼働しているマシンで、所有者として次のコマンドを実行してください。バージョンは固定されます。npm へのログインやビルドは不要です。
+ソースを確認し、Pi Roam 1.12.0 が稼働しているマシンで、所有者として npm（または固定の GitHub タグ）からインストールしてください。npm へのログインやビルドは不要です。
 
 ```sh
+pi-roam plugin install npm:pi-roam-labs
+# または GitHub タグを固定：
 pi-roam plugin install git:github.com/Bryant-Yang/pi-roam-labs@v0.5.1
 ```
 

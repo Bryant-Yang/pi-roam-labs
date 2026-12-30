@@ -10,9 +10,11 @@ Pi Roam 实验室是一个独立社区插件，包含 **4 个互动实验室、1
 
 ## 安装
 
-这是独立社区插件。审阅源码后，在运行 Pi Roam 1.12.0 的机器上，以所有者身份执行以下命令，安装指定版本。无需登录 npm 或另行构建。
+这是独立社区插件。审阅源码后，在运行 Pi Roam 1.12.0 的机器上，以所有者身份从 npm 安装（或指定 GitHub 版本标签）。无需登录 npm 或另行构建。
 
 ```sh
+pi-roam plugin install npm:pi-roam-labs
+# 或固定 GitHub 标签：
 pi-roam plugin install git:github.com/Bryant-Yang/pi-roam-labs@v0.5.1
 ```
 
